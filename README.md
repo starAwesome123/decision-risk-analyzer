@@ -1,15 +1,20 @@
 # Decision Risk Analyzer
 
-## Problem
-People make important decisions without systematically analyzing potential failure modes and risks.
+## Overview
+A Python-based system to help users manage savings, spending, and emergency buffers while minimizing risk.
 
-## Solution
-This project uses an AI model to analyze a proposed decision and identify possible failure modes, estimate severity and likelihood, and provide an overall risk assessment.
+## Features
+- Rules-based simulation of monthly cash flow
+- Risk scoring of buffer depletion
+- Recommendations for safe savings and spending
+- (Optional) ML predictor for risk classification
 
-## Current Status
-v0 – Basic risk analysis using structured AI reasoning.
+## How to Run
+1. Install Python 3.x
+2. Install dependencies:
+
 
 ## Future Work
-- Domain-specific analysis
-- Risk visualization
-- Decision history
+- Add ML predictor to forecast risk score
+- Incorporate variable income and expense patterns
+- Add visualizations and dashboards
