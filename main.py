@@ -17,3 +17,11 @@ result = analyzer.evaluate_purchase(
 )
 
 print(result)
+
+
+analyzer = RiskAnalyzer(3000, 1800, 6000)
+
+history = analyzer.simulate_finances(12)
+
+for m in history:
+    print(m)

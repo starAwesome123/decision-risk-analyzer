@@ -1,3 +1,19 @@
+import random
+
+def generate_random_event():
+    events = [
+        {"name": "Car Repair", "impact": -1200},
+        {"name": "Medical Expense", "impact": -2000},
+        {"name": "Salary Bonus", "impact": 1500},
+        {"name": "Home Repair", "impact": -800},
+        {"name": "No Event", "impact": 0}
+    ]
+
+    # Weighted choice (more likely nothing happens)
+    weights = [0.1, 0.05, 0.1, 0.1, 0.65]
+
+    return random.choices(events, weights=weights)[0]
+
 class RiskAnalyzer:
     def __init__(self, income, expenses, emergency_fund):
         self.income = income
@@ -111,3 +127,42 @@ class RiskAnalyzer:
             "survival_months": round(self.calculate_survival_months(), 2),
             "risk_level": self.classify_risk()
         }
+    
+    def simulate_finances(self, months):
+
+        event = generate_random_event()
+
+        
+
+        savings = self.emergency_fund
+        history = []
+
+        for month in range(1, months + 1):
+
+            income_variation = self.income * random.uniform(-0.1, 0.1)
+            current_income = self.income + income_variation
+
+            expense_variation = self.expenses * random.uniform(-0.15, 0.15)
+            current_expenses = self.expenses + expense_variation
+
+            savings += current_income - current_expenses
+            savings += event["impact"]
+
+            analyzer = RiskAnalyzer(
+                current_income,
+                current_expenses,
+                savings
+            )
+
+            result = analyzer.analyze()
+
+            history.append({
+                "month": month,
+                "income": round(current_income, 2),
+                "expenses": round(current_expenses, 2),
+                "savings": round(savings, 2),
+                "event": event["name"],
+                "risk_level": result["risk_level"]
+            })
+
+        return history
