@@ -1,18 +1,32 @@
 import random
 
 def generate_random_event():
-    events = [
+
+    normal_events = [
         {"name": "Car Repair", "impact": -1200},
-        {"name": "Medical Expense", "impact": -2000},
-        {"name": "Salary Bonus", "impact": 1500},
-        {"name": "Home Repair", "impact": -800},
-        {"name": "No Event", "impact": 0}
+        {"name": "Medical Expense", "impact": -800},
+        {"name": "Home Repair", "impact": -1000},
+        {"name": "Salary Bonus", "impact": 1500}
     ]
 
-    # Weighted choice (more likely nothing happens)
-    weights = [0.1, 0.05, 0.1, 0.1, 0.65]
+    major_events = [
+        {"name": "Job Loss", "impact": -3000},
+        {"name": "Major Medical Emergency", "impact": -5000}
+    ]
 
-    return random.choices(events, weights=weights)[0]
+    # probabilities
+    roll = random.random()
+
+    if roll < 0.05:
+        return random.choice(major_events)
+
+    elif roll < 0.30:
+        return random.choice(normal_events)
+
+    else:
+        return {"name": "No Event", "impact": 0}
+    
+
 
 class RiskAnalyzer:
     def __init__(self, income, expenses, emergency_fund):
@@ -131,8 +145,6 @@ class RiskAnalyzer:
     def simulate_finances(self, months):
 
         event = generate_random_event()
-
-        
 
         savings = self.emergency_fund
         history = []
