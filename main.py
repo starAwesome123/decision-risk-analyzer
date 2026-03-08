@@ -1,25 +1,16 @@
 from risk_logic import RiskAnalyzer
 
-analyzer = RiskAnalyzer(
-    income=3000,
-    expenses=1800,
-    emergency_fund=6000
+analyzer = RiskAnalyzer(3000, 1800, 2000)
+
+result = analyzer.simulate_purchase_impact(
+    purchase_cost=2000,
+    expense_type="luxury",
+    months=12
 )
 
-print("Financial Overview:")
-print(analyzer.analyze())
-
-print("\nPurchase Evaluation:")
-result = analyzer.evaluate_purchase(
-    cost=4000,
-    expense_type="medical",
-    urgency="low"
-)
-
+print("\nPurchase Impact Simulation")
 print(result)
 
-
-analyzer = RiskAnalyzer(3000, 1800, 6000)
 
 history = analyzer.simulate_finances(12)
 

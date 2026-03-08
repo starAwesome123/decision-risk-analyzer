@@ -178,3 +178,35 @@ class RiskAnalyzer:
             })
 
         return history
+    
+    def simulate_purchase_impact(self, purchase_cost, expense_type, months=12):
+
+        # Baseline simulation (no purchase)
+        baseline = self.simulate_finances(months)
+
+        # Simulation after purchase
+        new_fund = self.emergency_fund - purchase_cost
+
+        if new_fund < 0:  
+            return {
+                "decision": "Reject",
+                "reason": "Purchase exceeds available emergency funds."
+            }
+        
+        after_purchase_analyzer = RiskAnalyzer(
+            self.income,
+            self.expenses,
+            new_fund
+        )
+            
+        purchase_simulation = after_purchase_analyzer.simulate_finances(months)
+
+    # Count risk outcomes
+        baseline_risky = sum(1 for m in baseline if m["risk_level"] == "Risky")
+        purchase_risky = sum(1 for m in purchase_simulation if m["risk_level"] == "Risky")
+
+        return {
+            "baseline_risky_months": baseline_risky,
+            "purchase_risky_months": purchase_risky,
+            "difference": purchase_risky - baseline_risky
+        }
